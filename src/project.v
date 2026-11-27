@@ -1,4 +1,3 @@
-
 /*
  * Copyright (c) 2026 Elias Salgado
  * SPDX-License-Identifier: Apache-2.0
