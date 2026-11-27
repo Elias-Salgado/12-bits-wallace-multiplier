@@ -1,5 +1,4 @@
-// Generado por gen_wallace.py -- NO editar a mano.
-// Multiplicador 12x12 sin signo (arbol Wallace/Dadda): 99 FA, 11 HA, 5 etapas.
+// 12x12 unsigned multiplier (Wallace/Dadda tree): 99 FA, 11 HA, 5 arithmetic levels.
 `default_nettype none
 
 module full_adder (input wire a, b, cin, output wire s, cout);
@@ -383,7 +382,7 @@ module wallace_mult12 (
          s5_21_0,
          c5_21_0;
 
-    // Productos parciales
+    // Partial products
     assign pp_0_0 = a[0] & b[0];
     assign pp_0_1 = a[1] & b[0];
     assign pp_0_2 = a[2] & b[0];
@@ -529,7 +528,7 @@ module wallace_mult12 (
     assign pp_11_10 = a[10] & b[11];
     assign pp_11_11 = a[11] & b[11];
 
-    // Arbol de reduccion
+    // Reduction tree
     half_adder u0 (.a(pp_0_9), .b(pp_1_8), .s(s1_9_0), .cout(c1_9_0));
     full_adder u1 (.a(pp_0_10), .b(pp_1_9), .cin(pp_2_8), .s(s1_10_0), .cout(c1_10_0));
     half_adder u2 (.a(pp_3_7), .b(pp_4_6), .s(s1_10_3), .cout(c1_10_3));
@@ -641,7 +640,7 @@ module wallace_mult12 (
     full_adder u108 (.a(c4_19_0), .b(s4_20_0), .cin(pp_11_9), .s(s5_20_0), .cout(c5_20_0));
     full_adder u109 (.a(c4_20_0), .b(pp_10_11), .cin(pp_11_10), .s(s5_21_0), .cout(c5_21_0));
 
-    // Sumador final (dos filas)
+    // Final adder (two rows)
     wire [23:0] rowA = {1'b0, c5_21_0, c5_20_0, c5_19_0, c5_18_0, c5_17_0, c5_16_0, c5_15_0, c5_14_0, c5_13_0, c5_12_0, c5_11_0, c5_10_0, c5_9_0, c5_8_0, c5_7_0, c5_6_0, c5_5_0, c5_4_0, c5_3_0, c5_2_0, s5_2_0, pp_0_1, pp_0_0};
     wire [23:0] rowB = {1'b0, pp_11_11, s5_21_0, s5_20_0, s5_19_0, s5_18_0, s5_17_0, s5_16_0, s5_15_0, s5_14_0, s5_13_0, s5_12_0, s5_11_0, s5_10_0, s5_9_0, s5_8_0, s5_7_0, s5_6_0, s5_5_0, s5_4_0, s5_3_0, pp_2_0, pp_1_0, 1'b0};
     assign p = rowA + rowB;
