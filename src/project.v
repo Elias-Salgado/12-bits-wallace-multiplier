@@ -1,3 +1,4 @@
+
 /*
  * Copyright (c) 2026 Elias Salgado
  * SPDX-License-Identifier: Apache-2.0
@@ -5,16 +6,16 @@
 
 `default_nettype none
 
-// Multiplicador 12x12 sin signo (arbol Wallace) para Tiny Tapeout.
+// 12x12-bit unsigned multiplier (Wallace tree) for Tiny Tapeout.
 //
-// Escritura (ui_in = dato, uio_in[0] = WR, uio_in[2:1] = ADDR):
+// Write operation (ui_in = data, uio_in[0] = WR, uio_in[2:1] = ADDR):
 //   ADDR 0 : A[7:0]  = ui_in
 //   ADDR 1 : A[11:8] = ui_in[3:0],  B[3:0] = ui_in[7:4]
 //   ADDR 2 : B[11:4] = ui_in
-// El dato se captura en el flanco de subida de WR (detectado con clk).
-// Lectura (uio_in[4:3] = RSEL, uo_out = byte del producto):
+// Data is captured on the rising edge of WR (detected using clk).
+// Read operation (uio_in[4:3] = RSEL, uo_out = product byte):
 //   RSEL 0 : P[7:0]    RSEL 1 : P[15:8]    RSEL 2 : P[23:16]    RSEL 3 : 0
-// Latencia: el producto es valido 2 ciclos de clk despues de la ultima escritura.
+// Latency: the product is valid 2 clock cycles after the last write operation.
 
 module tt_um_wallace_mult12 (
     input  wire [7:0] ui_in,    // Dedicated inputs
@@ -61,7 +62,7 @@ module tt_um_wallace_mult12 (
 
     wallace_mult12 mult (.a(a_reg), .b(b_reg), .p(prod));
 
-    // Registro de salida: sin reset (se actualiza cada ciclo desde a_reg*b_reg)
+    // Output register: no reset (updated every clock cycle with a_reg*b_reg)
     always @(posedge clk) p_reg <= prod;
 
     assign uo_out = (rsel == 2'd0) ? p_reg[7:0]   :
@@ -69,7 +70,7 @@ module tt_um_wallace_mult12 (
                     (rsel == 2'd2) ? p_reg[23:16] : 8'h00;
 
     assign uio_out = 8'h00;
-    assign uio_oe  = 8'h00;   // todos los uio son entradas
+    assign uio_oe  = 8'h00;   // All bidirectional IOs are configured as inputs
 
     wire _unused = &{ena, uio_in[7:5], 1'b0};
 
