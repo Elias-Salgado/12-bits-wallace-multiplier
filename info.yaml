@@ -1,10 +1,10 @@
 # Tiny Tapeout project information (GF180MCU)
 
 project:
-  title:        "Multiplicador Wallace 12x12"
+  title:        "12x12 Wallace multiplier"
   author:       "Elias Salgado"
   discord:      ""
-  description:  "Multiplicador sin signo 12x12 con arbol Wallace, cargado y leido por bytes"
+  description:  "12×12-bit unsigned Wallace tree multiplier with byte-wise input and output."
   language:     "Verilog"
   clock_hz:     10000000    
 
@@ -35,7 +35,7 @@ pinout:
   uo[6]: "P[6] / P[14] / P[22]"
   uo[7]: "P[7] / P[15] / P[23]"
 
-  uio[0]: "WR (strobe de escritura)"
+  uio[0]: "WR (write strobe)"
   uio[1]: "WADDR[0]"
   uio[2]: "WADDR[1]"
   uio[3]: "RSEL[0]"
