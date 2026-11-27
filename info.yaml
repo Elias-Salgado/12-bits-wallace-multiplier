@@ -1,56 +1,47 @@
-# Tiny Tapeout project information
+# Tiny Tapeout project information (GF180MCU)
+
 project:
-  title:        ""      # Project title
-  author:       ""      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
-  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+  title:        "Multiplicador Wallace 12x12"
+  author:       "Elias Salgado"
+  discord:      ""
+  description:  "Multiplicador sin signo 12x12 con arbol Wallace, cargado y leido por bytes"
+  language:     "Verilog"
+  clock_hz:     10000000    
 
-  # How many tiles your design occupies? A single tile is about 340x160 uM.
-  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 3x4 or 4x4
+  tiles: "1x1"
 
-  # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_example"
+  top_module:  "tt_um_wallace_mult12"
 
-  # List your project's source files here.
-  # Source files must be in ./src and you must list each source file separately, one per line.
-  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
   source_files:
     - "project.v"
+    - "wallace_mult12.v"
 
-# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
-  # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
+  ui[0]: "DATA[0]"
+  ui[1]: "DATA[1]"
+  ui[2]: "DATA[2]"
+  ui[3]: "DATA[3]"
+  ui[4]: "DATA[4]"
+  ui[5]: "DATA[5]"
+  ui[6]: "DATA[6]"
+  ui[7]: "DATA[7]"
 
-  # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  uo[0]: "P[0] / P[8]  / P[16]"
+  uo[1]: "P[1] / P[9]  / P[17]"
+  uo[2]: "P[2] / P[10] / P[18]"
+  uo[3]: "P[3] / P[11] / P[19]"
+  uo[4]: "P[4] / P[12] / P[20]"
+  uo[5]: "P[5] / P[13] / P[21]"
+  uo[6]: "P[6] / P[14] / P[22]"
+  uo[7]: "P[7] / P[15] / P[23]"
 
-  # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
+  uio[0]: "WR (strobe de escritura)"
+  uio[1]: "WADDR[0]"
+  uio[2]: "WADDR[1]"
+  uio[3]: "RSEL[0]"
+  uio[4]: "RSEL[1]"
   uio[5]: ""
   uio[6]: ""
   uio[7]: ""
 
-# Do not change!
 yaml_version: 6
