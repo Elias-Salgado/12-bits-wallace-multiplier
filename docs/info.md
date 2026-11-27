@@ -1,25 +1,25 @@
 <!---
-Este archivo se usa para generar la pagina de documentacion del proyecto.
+This file is used to generate the project's documentation page.
 -->
 
-## Como funciona
+## How it works
 
-Multiplicador combinacional sin signo de 12x12 bits con arbol de reduccion
-tipo Wallace (99 sumadores completos, 11 medios sumadores, 5 etapas) y un
-sumador final de dos filas. Los operandos A y B se guardan en registros y el
-producto de 24 bits se registra a la salida. Como el chip solo tiene 8 pines de
-entrada y 8 de salida, los datos entran y salen por bytes.
+A 12x12-bit unsigned combinational multiplier with a Wallace tree
+reduction structure (99 full adders, 11 half adders, 5 stages) and a
+final two-row adder. Operands A and B are stored in registers, and the
+24-bit product is registered at the output. Since the chip has only
+8 input pins and 8 output pins, data is transferred byte by byte.
 
-**Escritura** (`ui_in` = dato, `uio[0]` = WR, `uio[2:1]` = WADDR). El dato se
-captura en el flanco de subida de WR:
+**Write operation** (`ui_in` = data, `uio[0]` = WR, `uio[2:1]` = WADDR).
+Data is captured on the rising edge of WR:
 
-| WADDR | Efecto |
+| WADDR | Operation |
 |---|---|
 | 0 | `A[7:0]  = ui_in` |
 | 1 | `A[11:8] = ui_in[3:0]`, `B[3:0] = ui_in[7:4]` |
 | 2 | `B[11:4] = ui_in` |
 
-**Lectura** (`uio[4:3]` = RSEL, resultado en `uo_out`):
+**Read operation** (`uio[4:3]` = RSEL, result available at `uo_out`):
 
 | RSEL | uo_out |
 |---|---|
@@ -28,15 +28,18 @@ captura en el flanco de subida de WR:
 | 2 | `P[23:16]` |
 | 3 | 0 |
 
-El producto es valido 2 ciclos de reloj despues de la ultima escritura.
+The product is valid 2 clock cycles after the last write operation.
 
-## Como probarlo
+## How to test
 
-1. Reset (`rst_n` = 0 unos ciclos).
-2. Escribe los 3 bytes (WADDR 0, 1, 2), cada uno con un pulso en WR (al menos 1 ciclo de reloj).
-3. Espera 2 ciclos de reloj.
-4. Pon RSEL = 0, 1, 2 y lee los 3 bytes del producto.
+1. Reset the design (`rst_n` = 0 for a few clock cycles).
+2. Write the 3 bytes (WADDR 0, 1, 2), each with a pulse on WR
+   (at least 1 clock cycle).
+3. Wait 2 clock cycles.
+4. Set RSEL to 0, 1, and 2 sequentially and read the 3 bytes
+   of the product.
 
-## Hardware externo
+## External hardware
 
-Ninguno. Un microcontrolador (la placa de Tiny Tapeout trae un RP2040) puede manejar los pines.
+None required. A microcontroller (the Tiny Tapeout board includes
+an RP2040) can be used to control the pins.
